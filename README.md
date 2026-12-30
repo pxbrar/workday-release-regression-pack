@@ -41,7 +41,7 @@ Eight of the scripts check a hand-off between modules, because that is where a r
 | Payroll | Yes, 30 December 2026 | 104 operations: 102 identical, 2 changed, none added, removed or newly required. Nothing my payroll input load sends is affected |
 | Absence Management, Time Tracking, Benefits Administration, Human Resources, Staffing | Not yet | The command is in [release-review/README.md](release-review/README.md) |
 
-The four decisions in the [decision log](release-review/payroll-impact-assessment.md#decision-log) are pending.
+The four decisions in the [decision log](release-review/payroll-impact-assessment.md#decision-log) were made on 30 December 2026.
 
 ### Regression scripts
 
@@ -63,4 +63,6 @@ The four decisions in the [decision log](release-review/payroll-impact-assessmen
 
 I planned this pack with an AI coding assistant (Claude) and approved the design. The assistant read the manual chapters listed in [sources.md](sources.md), drafted the 52 scripts from them, ran Workday's comparison tool on the two Payroll WSDLs I downloaded, and wrote the impact assessment.
 
-Still mine to do: review every script against its chapter and correct it, make the four decisions in the decision log, run the comparison for the other five services, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.
+I reviewed the impact assessment and made the four decisions in its decision log.
+
+Still mine to do: review every script against its chapter and correct it, run the comparison for the other five services, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.

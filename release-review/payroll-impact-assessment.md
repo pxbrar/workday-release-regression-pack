@@ -61,11 +61,11 @@ The tool's own tests agree: every request it builds validates against both versi
 
 ## Decision log
 
-"Adopt" means move the integration to v47.1 now. "Defer" means stay on v46.2 until a named change is made. Decisions are mine to make and are recorded here once made.
+"Adopt" means move the integration to v47.1 now. "Defer" means stay on v46.2 until a named change is made. I reviewed the four recommendations on 30 December 2026 and accepted each one.
 
 | # | Item | Recommendation | Reason | Decision |
 |---|---|---|---|---|
-| 1 | Payroll input load (`Submit_Payroll_Input`, `Import_Payroll_Input`) | Adopt | Request schema identical in both versions, nothing sent is affected, and built requests validate against both | Pending |
-| 2 | `Put_Payroll_Accounting_Options` | No action | Not sent by anything in scope. Listed so the two removed elements are searched for before any future use | Pending |
-| 3 | `Put_Payroll_Deduction_Recipient` | No action | Not sent by anything in scope. A future integration must use the pay component reference | Pending |
-| 4 | Regression before adopting item 1 | Run PAY-04 in a tenant on the new version | A schema match does not prove the load behaves the same | Pending |
+| 1 | Payroll input load (`Submit_Payroll_Input`, `Import_Payroll_Input`) | Adopt | Request schema identical in both versions, nothing sent is affected, and built requests validate against both | Adopt |
+| 2 | `Put_Payroll_Accounting_Options` | No action | Not sent by anything in scope. Listed so the two removed elements are searched for before any future use | No action |
+| 3 | `Put_Payroll_Deduction_Recipient` | No action | Not sent by anything in scope. A future integration must use the pay component reference | No action |
+| 4 | Regression before adopting item 1 | Run PAY-04 in a tenant on the new version | A schema match does not prove the load behaves the same | Accepted. PAY-04 is not run yet, so item 1 is adopted on the schema evidence only |
