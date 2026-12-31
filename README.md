@@ -42,9 +42,9 @@ Eight of the scripts check a hand-off between modules, because that is where a r
 | Payroll | Yes, 30 December 2026 | 104 operations: 102 identical, 2 changed, none added, removed or newly required. Nothing my payroll input load sends is affected |
 | Absence Management, Time Tracking, Benefits Administration, Human Resources, Staffing | Yes, 30 December 2026 | 542 operations: 509 identical, 33 changed, none added, removed or reported as newly required. Time Tracking did not change. Nothing I have built calls these services |
 
-The four decisions in the [Payroll decision log](release-review/payroll-impact-assessment.md#decision-log) were made on 30 December 2026. The six recommendations in the [second decision log](release-review/other-services-impact-assessment.md#decision-log) are waiting for my decision.
+The four decisions in the [Payroll decision log](release-review/payroll-impact-assessment.md#decision-log) and the six in the [second decision log](release-review/other-services-impact-assessment.md#decision-log) were made on 30 December 2026.
 
-The second assessment found 16 of the 52 scripts in an area whose request changed, and one gap: no script covers a return from leave.
+Across the five services, every added element is optional, and four elements were removed: three for delegated authentication on Workday accounts, in 10 operations, and one setting in Put Nature of Action. The second assessment also found 16 of the 52 scripts in an area whose request changed, and one gap: no script covers a return from leave. I have decided to add one after my review of the existing scripts.
 
 ### Regression scripts
 
@@ -60,8 +60,7 @@ The second assessment found 16 of the 52 scripts in an area whose request change
 - **No script has been run.** I do not have a tenant yet. I have requested a development tenant through Workday's Open Access Beta.
 - **No script has been reviewed against its manual chapter yet.** Until the table above says otherwise, treat each expected result as a draft that may misread the manual.
 - **The manuals describe delivered behaviour and one training configuration.** A real tenant's configuration decides the actual expected values.
-- **The release review compares request schemas only.** It does not cover responses, and it does not cover functional changes in a feature release, which are described in Workday's release notes and not in the schema.
-- **The second report names one added and one removed element for each changed request.** The full list is still to produce, so the second assessment has open questions. It lists them.
+- **The release review compares request schemas only.** It does not cover responses, and it does not cover functional changes in a feature release, which are described in Workday's release notes and not in the schema. Within a request it compares element paths, type names and required flags, seven levels deep, and nothing else.
 
 ## How it was built
 
@@ -69,6 +68,6 @@ I planned this pack with an AI coding assistant (Claude) and approved the design
 
 I reviewed the Payroll impact assessment and made the four decisions in its decision log.
 
-I ran the comparison for the other five services on my own computer. The assistant read the report, checked it against the sample report Workday publishes with the tool, wrote the second impact assessment with its recommendations, and wrote `list_changes.py`.
+I ran the comparison for the other five services on my own computer, and then `list_changes.py`, which the assistant wrote to list every changed branch. The assistant read both outputs, checked them against each other and against the sample report Workday publishes with the tool, and wrote the second impact assessment with its recommendations. I accepted the six recommendations.
 
-Still mine to do: review every script against its chapter and correct it, decide the six recommendations, run `list_changes.py`, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.
+Still mine to do: review every script against its chapter and correct it, add a return-from-leave script after that, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.
