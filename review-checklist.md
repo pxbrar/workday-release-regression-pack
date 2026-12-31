@@ -36,16 +36,20 @@ Checked against the chapter text on 30 December 2026. The result is in the [revi
 
 ### [Payroll Overview](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/payroll-overview.html)
 
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#payroll-overview).
+
 - **PAY-06:** Smart Calculation does not pick up pay component configuration changes. Based on Result Status is the option for those. *Pay Calculation Options. Find "Based on Result Status".*
-- **PAY-07:** results in Requires ReCalculation, Pending Completion, On Hold or In Error do not complete. The task is Run Pay Complete. *Payroll Processing Steps, in the row about completing payroll. Find "will not complete".*
+- **PAY-07:** results in Requires ReCalculation, Pending Completion, On Hold or In Error do not complete, and results that are In Progress do. The task is Run Pay Complete. *Payroll Processing Steps, in the row about completing payroll. Find "will not complete".*
 
 ### [Retro and Off Cycle Processing](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/retro-and-off-cycle-processing.html)
 
-- **PAY-10:** supported retro events are a compensation change, benefit election deductions and payroll input. A worker with one shows as supported retro to process. Differences go into the next regular period or an off-cycle payment. *Supported and Unsupported Retro, Retro Processing Statuses, and Retro Processing.*
-  - **Look closely:** the tool read the task name as Run Retro Pay Calculation. Step 1 of the script should name the task exactly.
-- **PAY-11:** a tax authority change is an unsupported event. The worker is flagged as unable to process because of an unsupported retro event. *Supported and Unsupported Retro, then Retro Processing Statuses. Find "tax authority".*
-  - **Look closely:** the same task name as PAY-10.
-- **PAY-12:** the order is manual payments, reversals, on-demand calculations, then on-cycle. All off-cycles finish before the on-cycle calculation. *Off-Cycle Processing.*
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#retro-and-off-cycle-processing).
+
+- **PAY-10:** supported retro events are a compensation change, benefit election deductions and payroll input. A worker with one has the retro status Supported Retro to process. Differences go into the next regular period or an off-cycle payment. *Supported and Unsupported Retro, Retro Processing Statuses, and Retro Processing.*
+  - **Resolved:** the task is Run Retro Pay Calculation, and step 1 now names it.
+- **PAY-11:** a tax authority change is an unsupported event. The worker's retro status is Cannot Process Retro - has unsupported retro events. *Supported and Unsupported Retro, then Retro Processing Statuses. Find "tax authority".*
+  - **Resolved:** the same task name as PAY-10.
+- **PAY-12:** the order is manual payments, reversals, on-demand calculations, then on-cycle. All off-cycles are completed before any on-cycle calculation is completed. *Off-Cycle Processing.*
 - **PAY-13:** a reversal backs out a completed result so it nets to zero. Only completed results can be reversed. *Reversals.*
 - **BEN-11:** benefit election deductions are a supported retro event. *Supported and Unsupported Retro.*
 

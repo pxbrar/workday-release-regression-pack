@@ -15,8 +15,8 @@ The manual's text is not kept in this repository. "Matches" means the manual sta
 | Chapter | Scripts | Checked |
 |---|---|---|
 | Payroll Input | PAY-01 to PAY-05, PAY-08, PAY-09 | 30 December 2026 |
-| Payroll Overview | PAY-06, PAY-07 | Not yet |
-| Retro and Off Cycle Processing | PAY-10 to PAY-13, and part of BEN-11 | Not yet |
+| Payroll Overview | PAY-06, PAY-07 | 30 December 2026 |
+| Retro and Off Cycle Processing | PAY-10 to PAY-13, and part of BEN-11 | 30 December 2026 |
 | Time Off Plans and Components | ABS-01, ABS-04 to ABS-10 | Not yet |
 | Calculations for Time Offs | ABS-02, ABS-03 | Not yet |
 | Leave of Absence | ABS-11 to ABS-14, TT-12, PAY-14, BEN-12 | Not yet |
@@ -52,3 +52,56 @@ Checked on 30 December 2026 against the page as it stood that day. It showed "La
 ### Noted for later
 
 The manual says payroll input does not cause proration: an override entered for part of a period applies to the whole subperiod. No script tests this.
+
+## Payroll Overview
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-12-18".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| PAY-06 | Smart Calculation does not pick up configuration changes such as changes to pay components | Pay Calculation Options | Matches |
+| PAY-06 | Based on Result Status is the option to use when configuration changes must be picked up | Pay Calculation Options | Matches. Step 2 now says to select the result statuses, as the option requires |
+| PAY-06 | The task is Run Pay Calculation | Payroll Processing Steps | Matches |
+| PAY-07 | Results in Requires ReCalculation, Pending Completion, On Hold or In Error do not complete, and the task is Run Pay Complete | Payroll Processing Steps, under Complete Payroll | Matches |
+| PAY-07 | "The others do" | Payroll Processing Steps, under Complete Payroll | Corrected. The manual says the task completes results that are In Progress. It does not say every other status completes |
+
+### Changes made
+
+- **PAY-07:** the expected result now says results that are In Progress complete.
+- **PAY-06:** step 2 says to select the result statuses.
+
+### Noted for later
+
+- A result in Waiting needs a recalculation and a completed retro before payroll can be completed. PAY-07 does not cover that status.
+- The manual says some changes that affect payroll results do not move the worker to Requires ReCalculation. No script tests which.
+
+## Retro and Off Cycle Processing
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-12-18".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| PAY-10 | A compensation change, a change in benefit election deductions and payroll input are supported retro events | Supported and Unsupported Retro | Matches |
+| PAY-10 | The task is "Retro Pay Calculation" | Retro Processing | Corrected. The task is Run Retro Pay Calculation. Step 3 now names Run Retro Pay Complete, which the Payroll Overview chapter gives as the task that completes a retro |
+| PAY-10 | The worker "shows as supported retro to process" | Retro Processing Statuses | Corrected to the status as the manual writes it: Supported Retro to process |
+| PAY-10 | Differences go into the next regular period or an off-cycle payment | Retro Processing | Matches |
+| PAY-10 | Setup: a compensation change in a completed period | Unprocessed Retro | Corrected. The manual lists two things that leave a supported event unprocessed: an unsupported transaction processed with it, and a date before the worker's No Retro Processing Prior To date. The setup now rules out both |
+| PAY-11 | A tax authority change triggers retro and is not a supported event | Supported and Unsupported Retro | Matches |
+| PAY-11 | The worker "is flagged as unable to process" | Retro Processing Statuses | Corrected to the status as the manual writes it: Cannot Process Retro - has unsupported retro events |
+| PAY-11 | No difference is calculated and a manual adjustment is needed | Supported and Unsupported Retro, and Retro Processing Statuses | Matches |
+| PAY-12 | The sequence is manual payments, reversals, on-demand calculations, then on-cycle | Off-Cycle Processing, under Processing Sequence | Matches. The script now says Workday enforces it |
+| PAY-12 | "All off-cycles finish before the on-cycle calculation" | Off-Cycle Processing, under Processing Sequence | Corrected. The manual says all off-cycles must be completed before any on-cycle calculation is completed, and that the current payroll must be recalculated for the workers affected |
+| PAY-13 | Only completed results can be reversed, and a reversal zeroes out the entry | Reversals | Matches |
+| BEN-11 | A change in benefit election deductions is a supported retro event | Supported and Unsupported Retro | Matches. The rest of BEN-11 belongs to the Open Enrollment chapter |
+
+### Changes made
+
+- **PAY-10:** task names, the exact retro status, and two conditions added to the setup.
+- **PAY-11:** task name and the exact retro status.
+- **PAY-12:** title, steps and expected result now follow the manual: complete the off-cycle, recalculate the on-cycle pay, then read it.
+
+### Noted for later
+
+- An unsupported retro event changes the worker's No Retro Processing Prior To date. No script reads that date before and after.
+- Off-cycles processed in their own adjustment run do not affect the regular on-cycle run. PAY-12 assumes the payment is attached to the open period.
+- A change in benefit dependents does not trigger retro.

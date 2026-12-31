@@ -54,7 +54,7 @@ Sources are chapters of Workday's Payroll for Administrators course manual, list
 
 - **Protects:** the choice of pay calculation option. Smart Calculation does not pick up pay component configuration changes.
 - **Setup:** a calculated period. A change to a pay component's configuration.
-- **Steps:** 1. Run Pay Calculation with Smart Calculation and read a result that uses the component. 2. Run it again with Based on Result Status and read the same result.
+- **Steps:** 1. Run Pay Calculation with Smart Calculation and read a result that uses the component. 2. Run it again with Based on Result Status, selecting the status those results are in, and read the same result.
 - **Expected:** the result is unchanged after step 1 and reflects the new configuration after step 2.
 - **Source:** Payroll Overview.
 
@@ -63,7 +63,7 @@ Sources are chapters of Workday's Payroll for Administrators course manual, list
 - **Protects:** the completion step.
 - **Setup:** a pay run with at least one result in each of Requires ReCalculation, On Hold and In Error.
 - **Steps:** 1. Run Pay Complete. 2. Read the status of those results and of the rest.
-- **Expected:** results in Requires ReCalculation, Pending Completion, On Hold or In Error do not complete. The others do.
+- **Expected:** results in Requires ReCalculation, Pending Completion, On Hold or In Error do not complete. Results that are In Progress do.
 - **Source:** Payroll Overview.
 
 ### PAY-08 The payroll audit runs and its exceptions are explained
@@ -87,25 +87,25 @@ Sources are chapters of Workday's Payroll for Administrators course manual, list
 ### PAY-10 A supported retro event is calculated and carried forward
 
 - **Protects:** retro processing for supported events: a compensation change, benefit election deductions and payroll input.
-- **Setup:** a worker with a compensation change effective in a completed period.
-- **Steps:** 1. Run Retro Pay Calculation. 2. Open the Retro Calculation Processing Report and read the worker's status and differences. 3. Complete the retro. 4. Calculate the next regular period.
-- **Expected:** the worker shows as supported retro to process, with a difference for the completed period. After completion the difference is in the next regular pay result.
+- **Setup:** a worker with a compensation change effective in a completed period, on or after their No Retro Processing Prior To date. The worker has no unsupported event in that window, because the manual says a supported and an unsupported transaction processed together leave the retro unprocessed.
+- **Steps:** 1. Start the Run Retro Pay Calculation task. 2. Open the Retro Calculation Processing Report and read the worker's retro status and differences. 3. Complete the retro with Run Retro Pay Complete. 4. Calculate the next regular period.
+- **Expected:** the worker's retro status is Supported Retro to process, with a difference for the completed period. After completion the difference is in the next regular pay result.
 - **Source:** Retro and Off Cycle Processing.
 
 ### PAY-11 An unsupported retro event is flagged, not calculated
 
 - **Protects:** the handling of unsupported events, such as a tax authority change.
 - **Setup:** a worker with a tax authority change effective in a completed period.
-- **Steps:** 1. Run Retro Pay Calculation. 2. Read the worker's status on the Retro Calculation Processing Report.
-- **Expected:** the worker is flagged as unable to process because of an unsupported retro event, and no difference is calculated. A manual adjustment is then needed.
+- **Steps:** 1. Start the Run Retro Pay Calculation task. 2. Read the worker's retro status on the Retro Calculation Processing Report.
+- **Expected:** the worker's retro status is Cannot Process Retro - has unsupported retro events, and no difference is calculated. A manual adjustment is then needed.
 - **Source:** Retro and Off Cycle Processing.
 
-### PAY-12 Off-cycle payments are processed before the on-cycle run
+### PAY-12 Off-cycle payments are completed before the on-cycle run
 
-- **Protects:** the processing order: manual payments, then reversals, then on-demand calculations, then on-cycle.
+- **Protects:** the processing sequence Workday enforces: manual payments, then reversals, then on-demand calculations, then on-cycle.
 - **Setup:** an open period with one on-demand additional payment pending for a worker.
-- **Steps:** 1. Calculate and complete the on-demand payment. 2. Run the on-cycle calculation. 3. Read the worker's on-cycle result.
-- **Expected:** the on-demand payment completes first, and the on-cycle result takes it into account.
+- **Steps:** 1. Calculate and complete the on-demand payment. 2. Recalculate the worker's on-cycle pay. 3. Read the worker's on-cycle result.
+- **Expected:** the on-demand payment completes first. The manual says the current payroll has to be recalculated for a worker affected by an off-cycle transaction. After that, the on-cycle result takes the payment into account.
 - **Source:** Retro and Off Cycle Processing.
 
 ### PAY-13 A reversal nets a completed result to zero
