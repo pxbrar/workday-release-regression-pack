@@ -56,7 +56,7 @@ Across the five services, every added element is optional, and four elements wer
 | payroll.md | 14 | 14 of 14 | No |
 | benefits-open-enrollment.md | 12 | 12 of 12 | No |
 
-All nine chapters were checked on 30 December 2026. How the check was done, and every correction it led to, is in the [review log](review-log.md).
+All nine chapters were checked on 30 December 2026. The check found at least one claim the manual does not support as written in 18 of the 52 scripts, and each was corrected. How the check was done, and every correction, is in the [review log](review-log.md).
 
 ## What is not verified
 

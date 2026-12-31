@@ -243,4 +243,4 @@ Checked on 30 December 2026 against the page as it stood that day. It showed "La
 
 ## Summary
 
-All 52 scripts were checked on 30 December 2026. "Corrected" in the tables above marks a claim the manual does not support as it was written. Every one was fixed in the script the same day.
+All 52 scripts were checked on 30 December 2026. "Corrected" in the tables above marks a claim the manual does not support as it was written. That happened in 18 scripts, and every one was fixed the same day. The other 34 match their chapter, some with the setup or wording made more exact.
