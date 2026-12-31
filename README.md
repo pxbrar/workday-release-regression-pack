@@ -8,7 +8,7 @@ Nothing here has been executed in a tenant. The scripts are a plan, drafted from
 
 | Part | What it is |
 |---|---|
-| [release-review/](release-review/) | A comparison of Workday's Payroll web service between versions 46.2 and 47.1, an impact assessment and a decision log |
+| [release-review/](release-review/) | A comparison of six Workday web services between versions 46.2 and 47.1, with two impact assessments and their decision logs |
 | [regression/absence.md](regression/absence.md) | 14 scripts: accruals, limits, carryover, validations, leave of absence |
 | [regression/time-tracking.md](regression/time-tracking.md) | 12 scripts: tagging, overtime, approval, period lock, eligibility |
 | [regression/payroll.md](regression/payroll.md) | 14 scripts: payroll input, calculation, completion, retro, off-cycle |
@@ -40,9 +40,11 @@ Eight of the scripts check a hand-off between modules, because that is where a r
 | Service | Compared | Result |
 |---|---|---|
 | Payroll | Yes, 30 December 2026 | 104 operations: 102 identical, 2 changed, none added, removed or newly required. Nothing my payroll input load sends is affected |
-| Absence Management, Time Tracking, Benefits Administration, Human Resources, Staffing | Not yet | The command is in [release-review/README.md](release-review/README.md) |
+| Absence Management, Time Tracking, Benefits Administration, Human Resources, Staffing | Yes, 30 December 2026 | 542 operations: 509 identical, 33 changed, none added, removed or reported as newly required. Time Tracking did not change. Nothing I have built calls these services |
 
-The four decisions in the [decision log](release-review/payroll-impact-assessment.md#decision-log) were made on 30 December 2026.
+The four decisions in the [Payroll decision log](release-review/payroll-impact-assessment.md#decision-log) were made on 30 December 2026. The six recommendations in the [second decision log](release-review/other-services-impact-assessment.md#decision-log) are waiting for my decision.
+
+The second assessment found 16 of the 52 scripts in an area whose request changed, and one gap: no script covers a return from leave.
 
 ### Regression scripts
 
@@ -59,11 +61,14 @@ The four decisions in the [decision log](release-review/payroll-impact-assessmen
 - **No script has been reviewed against its manual chapter yet.** Until the table above says otherwise, treat each expected result as a draft that may misread the manual.
 - **The manuals describe delivered behaviour and one training configuration.** A real tenant's configuration decides the actual expected values.
 - **The release review compares request schemas only.** It does not cover responses, and it does not cover functional changes in a feature release, which are described in Workday's release notes and not in the schema.
+- **The second report names one added and one removed element for each changed request.** The full list is still to produce, so the second assessment has open questions. It lists them.
 
 ## How it was built
 
 I planned this pack with an AI coding assistant (Claude) and approved the design. The assistant read the manual chapters listed in [sources.md](sources.md), drafted the 52 scripts from them, ran Workday's comparison tool on the two Payroll WSDLs I downloaded, and wrote the impact assessment.
 
-I reviewed the impact assessment and made the four decisions in its decision log.
+I reviewed the Payroll impact assessment and made the four decisions in its decision log.
 
-Still mine to do: review every script against its chapter and correct it, run the comparison for the other five services, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.
+I ran the comparison for the other five services on my own computer. The assistant read the report, checked it against the sample report Workday publishes with the tool, wrote the second impact assessment with its recommendations, and wrote `list_changes.py`.
+
+Still mine to do: review every script against its chapter and correct it, decide the six recommendations, run `list_changes.py`, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.
