@@ -14,6 +14,7 @@ Nothing here has been executed in a tenant. The scripts are a plan, drafted from
 | [regression/payroll.md](regression/payroll.md) | 14 scripts: payroll input, calculation, completion, retro, off-cycle |
 | [regression/benefits-open-enrollment.md](regression/benefits-open-enrollment.md) | 12 scripts: a readiness checklist, then one enrollment from initiation to the first payroll |
 | [sources.md](sources.md) | The manual chapter each script was drafted from |
+| [review-checklist.md](review-checklist.md) | The claim each script rests on, grouped by chapter, for reviewing the scripts against the manuals |
 
 ## How the scripts are written
 
