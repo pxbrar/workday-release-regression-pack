@@ -57,33 +57,39 @@ Checked against the chapter text on 30 December 2026. The result is in the [revi
 
 ### [Time Off Plans and Components](https://doc.workday.com/workday-education/en-us/course-manuals/absence-for-administrators/time-off-plans-and-components.html)
 
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#time-off-plans-and-components).
+
 - **ABS-01:** Start of Period adds the accrual before time off is subtracted. End of Period adds it after. *Calculation Information. Find "Start of Period".*
 - **ABS-04:** when the balance exceeds the upper limit, the excess is removed from the accrual and shown as forfeited. *Upper Limits. Find "Forfeited".*
 - **ABS-05:** time off down to the lower limit is paid and time off beyond it is unpaid. A lower limit of 0 means no pay below a zero balance. A negative lower limit allows paid time off below zero. *Lower Limits, and Calculation Information.*
 - **ABS-06:** Maximum Unpaid Time Off Units Allowed, set to 0, blocks unpaid time off. It applies only to plans that track balances. *Data Entry Validation Rules. Find "Maximum Unpaid".*
 - **ABS-07:** amounts over the carryover limit show as Carryover Forfeited. Carryover happens before accruals on the same day. There is a report named Carryover Balances for Organization (by Worker). *Balance Information, and Carryover Limits and Balances. Find "Carryover Forfeited".*
-- **ABS-08:** carryover can expire after a set number of days or months. Enable for Forfeiture Adjustment with the type Expiring Accruals creates a forfeiture adjustment on the expiry date. There is a report named Time off Forfeiture Adjustments for Workers. *Carryover Limits and Balances, and Forfeiture Options. Find "Expiring Accruals".*
+- **ABS-08:** carryover can expire after a set number of days or months. Enable for Forfeiture Adjustment with the Forfeiture Type Expiring Accruals creates a forfeiture adjustment on the accrual expiration date. There is a report named Time off Forfeiture Adjustments for Workers. *Carryover Limits and Balances, and Forfeiture Options. Find "Expiring Accruals".*
 - **ABS-09:** there is a validation named Multiple Time Off Requests Not Allowed for Same Date. *Data Entry Validation Rules.*
-- **ABS-10:** Change Job runs an Automated Accrual Adjustment step. Accruals can be prorated by as-of date on a job change. *Calculation Information, in the part about accruals. Find "Automated Accrual Adjustment" and "as of Date".*
+- **ABS-10:** Change Job has an Automated Accrual Adjustment step. An accrual with Based on as of Date is prorated from the as-of date of a job change that alters the worker's eligibility. *Calculation Information, in the part about accruals. Find "Automated Accrual Adjustment" and "as of Date".*
 
 ### [Calculations for Time Offs](https://doc.workday.com/workday-education/en-us/course-manuals/absence-for-administrators/calculations-for-time-offs.html)
 
-- **ABS-02:** a tenure-based accrual uses a lookup calculation keyed on years of service as of the period end date. *What Types of Calculations Can I Define in Workday? Find "years of service".*
-  - **Look closely:** the tool read the lookup example as using years of service as of the first day of the period, not the period end date. If the manual says that, the script's setup and expected result are both wrong.
-- **ABS-03:** the delivered prorata calculations use calendar days, not work days. The example of a hire on 16 June in a June period resolves to 0.5. *Proration. Find "resolves to".*
-  - **Look closely:** the tool found the calendar-day basis on the prorata calculations the page lists, and read that list as a sample. The script says "a delivered prorata calculation" in general.
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#calculations-for-time-offs).
+
+- **ABS-02:** a tenure-based accrual uses a lookup calculation keyed on years of service. The date service is measured as of depends on the calculation. *What Types of Calculations Can I Define in Workday? Find "years of service".*
+  - **Resolved:** the manual's lookup example uses the first day of the period, and its lookup table example uses the period end date. The script no longer assumes either.
+- **ABS-03:** the delivered calculation Prorata: Prorata Percent if Hire Date Mid-Period (based on Calendar Days) resolves to 0.5 for a hire on 16 June in a June period. *Proration. Find "resolves to".*
+  - **Resolved:** the manual's list is a sample, so the script now names the one calculation it tests.
 
 ### [Leave of Absence](https://doc.workday.com/workday-education/en-us/course-manuals/absence-for-administrators/leave-of-absence.html)
+
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#leave-of-absence).
 
 - **ABS-11:** with Do Not Allow Request selected, the worker must correct or cancel. With it cleared, the worker gets a warning and the request routes to the approver. *Leave of Absence Rules, in the part about hard and soft errors. Find "Do Not Allow Request".*
 - **ABS-12:** a worker must meet the Additional Criteria on the first day of leave, and the leave type prompt shows only the types they are eligible for. *Leave Types with Balance Tracking, on the Details tab, then Leave of Absence Rules. Find "Additional Criteria".*
 - **ABS-13 and PAY-14:** Payroll Effect stops regular payroll processing, and run category settings can keep some earnings or deductions. Absence Accrual Effect can stop time off accrual through an eligibility exclusion. *Leave Types with Balance Tracking, on the Details tab. Find "Payroll Effect".*
 - **ABS-14:** intermittent time off is deducted from both the time off plan and the leave balance. A leave validation can fail while the time off plan still has a balance. *Coordinated Leaves and Time Off. Find "intermittent".*
 - **TT-12:** being on leave does not stop worked-time entry by itself. A Time Tracking validation has to be built to block it. *Leave of Absence Rules, in the part about timing and application of leave rules. Find "Time Tracking".*
-  - **Look closely:** the tool found that Time Tracking validations can be built to block entry. It did not find a statement that leave alone does not block entry.
-- **BEN-12:** Benefit Effect may require a benefit election change through a life event. *Leave Types with Balance Tracking, on the Details tab. Find "Benefit Effect".*
+  - **Resolved:** the manual states both, in a note on Time Tracking. The tool had missed the first.
+- **BEN-12:** Benefit Effect might require a change to the worker's benefits, and the change is made by reporting a life event. *Leave Types with Balance Tracking, on the Details tab. Find "Benefit Effect".*
 
-The tool did not find anything in this chapter about returning a worker from leave.
+The chapter does not describe returning a worker from leave.
 
 ## Time Tracking for Administrators
 

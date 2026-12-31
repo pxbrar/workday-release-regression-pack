@@ -46,4 +46,4 @@ Both decision logs are complete. Three decisions leave work for later:
 
 - **Run PAY-04 in a tenant on the new version** before relying on the payroll input load there (Payroll decision 4).
 - **Run 15 scripts first in a tenant on the new version**, because they sit in areas whose request changed (second log, decision 3). The assessment lists them.
-- **Add a return-from-leave script** once my review of the existing 52 is finished (second log, decision 6). A first look did not find returns in the Leave of Absence chapter, so this script needs another public source before it can be written.
+- **Add a return-from-leave script** once my review of the existing 52 is finished (second log, decision 6). The Leave of Absence chapter does not cover returns, so this script needs another public source before it can be written.

@@ -108,10 +108,10 @@ Sources are chapters of Workday's Benefits for Administrators course manual, lis
 - **Expected:** the deductions match the new elections. If an election is corrected after the period completes, the change is a supported retro event and is picked up by the retro calculation.
 - **Source:** Open Enrollment; Retro and Off Cycle Processing (Payroll for Administrators).
 
-### BEN-12 A leave with a benefit effect prompts a benefit change
+### BEN-12 A leave with a benefit effect is followed by a benefit change
 
 - **Protects:** the hand-off from Absence to Benefits.
 - **Setup:** a leave type with Benefit Effect set. A worker placed on that leave.
-- **Steps:** 1. Complete the leave request. 2. Read the worker's benefit events.
-- **Expected:** a benefit election change is prompted through a life event, as the leave type is configured.
+- **Steps:** 1. Complete the leave request. 2. Read the worker's benefit elections. 3. Report a life event for the worker and update the elections through it. 4. Read the elections again.
+- **Expected:** the elections after step 4 reflect the update. The manual says a leave with this effect might require a change to the worker's benefits, and that the change is made by reporting a life event. It does not describe an automatic change, so record whether anything had changed at step 2.
 - **Source:** Leave of Absence (Absence for Administrators).

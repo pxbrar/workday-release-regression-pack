@@ -51,17 +51,17 @@ Across the five services, every added element is optional, and four elements wer
 
 | File | Scripts | Checked against the chapter text | Run in a tenant |
 |---|---|---|---|
-| absence.md | 14 | None yet | No |
-| time-tracking.md | 12 | None yet | No |
-| payroll.md | 14 | 13 of 14 | No |
-| benefits-open-enrollment.md | 12 | None yet | No |
+| absence.md | 14 | 14 of 14 | No |
+| time-tracking.md | 12 | 1 of 12 | No |
+| payroll.md | 14 | 14 of 14 | No |
+| benefits-open-enrollment.md | 12 | 1 of 12 | No |
 
 How the check is done, and what it has changed so far, is in the [review log](review-log.md).
 
 ## What is not verified
 
 - **No script has been run.** I do not have a tenant yet. I have requested a development tenant through Workday's Open Access Beta.
-- **39 of the 52 scripts have not been checked against their chapter yet.** Treat each of those expected results as a draft that may misread the manual.
+- **22 of the 52 scripts have not been checked against their chapter yet.** Treat each of those expected results as a draft that may misread the manual.
 - **The manuals describe delivered behaviour and one training configuration.** A real tenant's configuration decides the actual expected values.
 - **The release review compares request schemas only.** It does not cover responses, and it does not cover functional changes in a feature release, which are described in Workday's release notes and not in the schema. Within a request it compares element paths, type names and required flags, seven levels deep, and nothing else.
 
@@ -75,4 +75,4 @@ I ran the comparison for the other five services on my own computer, and then `l
 
 The check against the manuals works like this. I copy a chapter's text from doc.workday.com and give it to the assistant. It compares each claim in the checklist with that text, records where the manual states it, and corrects the script where the two differ. The manual's text is not kept in this repository.
 
-Still to do: the other six chapters, a return-from-leave script after that, and running the scripts once I have a tenant. This section and the status tables are updated as each is done.
+Still to do: the other three chapters, a return-from-leave script after that, and running the scripts once I have a tenant. This section and the status tables are updated as each is done.

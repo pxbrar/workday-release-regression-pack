@@ -17,9 +17,9 @@ The manual's text is not kept in this repository. "Matches" means the manual sta
 | Payroll Input | PAY-01 to PAY-05, PAY-08, PAY-09 | 30 December 2026 |
 | Payroll Overview | PAY-06, PAY-07 | 30 December 2026 |
 | Retro and Off Cycle Processing | PAY-10 to PAY-13, and part of BEN-11 | 30 December 2026 |
-| Time Off Plans and Components | ABS-01, ABS-04 to ABS-10 | Not yet |
-| Calculations for Time Offs | ABS-02, ABS-03 | Not yet |
-| Leave of Absence | ABS-11 to ABS-14, TT-12, PAY-14, BEN-12 | Not yet |
+| Time Off Plans and Components | ABS-01, ABS-04 to ABS-10 | 30 December 2026 |
+| Calculations for Time Offs | ABS-02, ABS-03 | 30 December 2026 |
+| Leave of Absence | ABS-11 to ABS-14, TT-12, PAY-14, BEN-12 | 30 December 2026 |
 | Overview of Time Tracking | TT-09 to TT-11, and part of TT-04 | Not yet |
 | Hours Only Setup Components | TT-01 to TT-08 | Not yet |
 | Open Enrollment | BEN-01 to BEN-11 | Not yet |
@@ -105,3 +105,71 @@ Checked on 30 December 2026 against the page as it stood that day. It showed "La
 - An unsupported retro event changes the worker's No Retro Processing Prior To date. No script reads that date before and after.
 - Off-cycles processed in their own adjustment run do not affect the regular on-cycle run. PAY-12 assumes the payment is attached to the open period.
 - A change in benefit dependents does not trigger retro.
+
+## Time Off Plans and Components
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-12-18".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| ABS-01 | Start of Period adds the accrual before time off is subtracted, and End of Period adds it after | Time Off Plans with Balance Tracking, on the Calculation tab | Matches |
+| ABS-04 | An accrual that takes the balance over the upper limit is reduced by the excess, which shows as forfeited | Upper Limits | Matches |
+| ABS-05 | Time off up to and including the lower limit is paid, and the rest is unpaid. A limit of 0 means no pay below zero, and a negative limit allows paid time below zero | Lower Limits, and the Calculation tab | Matches |
+| ABS-06 | Maximum Unpaid Time Off Units Allowed set to 0 prevents unpaid time off, and applies only to plans that track balances | Time Off, under Data Entry Validation Rules | Matches. The setup now says the validation is set to stop the request, because the manual says a validation can stop a request or only warn |
+| ABS-07 | Units over the carryover limit show as Carryover Forfeited, carryover happens before accruals on the same day, and the report Carryover Balances for Organization (by Worker) exists | The Balance tab, and Carryover Limits and Balances | Matches |
+| ABS-08 | Carryover can be given an expiration | The Balance tab, and Carryover Limits and Balances | Matches |
+| ABS-08 | A forfeiture adjustment is created when carried-over time expires | Time Off, under Forfeiture Options | Corrected. The manual ties the Expiring Accruals forfeiture adjustment to an accrual's expiration date. It does not say expired carryover produces one. The script now tests the two separately |
+| ABS-09 | Multiple Time Off Requests Not Allowed for Same Date prevents a second request for a date | Time Off, under Data Entry Validation Rules | Matches. The setup now says the validation is set to stop the request |
+| ABS-10 | Change Job has an Automated Accrual Adjustment step | Accrual, on the Calculation tab, under Rounding | Matches. The manual names the step when describing rounding |
+| ABS-10 | An accrual is prorated on a change to scheduled hours | Accrual, on the Calculation tab, under Options | Corrected. The manual says Based on as of Date prorates the accrual from the as-of date of a job change when the worker's eligibility changes. The script now uses a job change that alters eligibility |
+
+### Changes made
+
+- **ABS-08:** rewritten to test carryover expiry and accrual expiry on two workers.
+- **ABS-10:** setup, steps and expected result now follow the manual's condition.
+- **ABS-06 and ABS-09:** setup says the validation is set to stop the request.
+
+### Noted for later
+
+- With the calculation Accrual Date Pause if Worker is Absent, an annual accrual is delayed while the worker is absent and granted when they return. This is the only statement about a return from absence in the three Absence chapters, and a possible source for a return-from-leave script.
+- An intermittent time off request is checked in this order: worker eligibility, time off validations, then leave validations.
+
+## Calculations for Time Offs
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2023-06-23".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| ABS-02 | A tenure-based accrual uses a lookup calculation keyed on years of service | What Types of Calculations Can I Define in Workday? | Matches |
+| ABS-02 | Service is measured "as of the period end date" | What Types of Calculations Can I Define in Workday?, and Advanced Lookup Tables in Lookup Calculations | Corrected. The lookup example measures service as of the first day of the period. The lookup table example uses a delivered calculation as of the period end date. The date depends on the calculation chosen, so the script no longer assumes one |
+| ABS-03 | "The delivered prorata calculations" use calendar days | Proration | Corrected. The manual lists a sample of delivered calculations, each named as based on calendar days. The script now names the one it tests |
+| ABS-03 | A hire on 16 June in a June period resolves to 0.5 | Proration | Matches |
+
+### Changes made
+
+- **ABS-02:** setup and expected result.
+- **ABS-03:** names the calculation.
+
+## Leave of Absence
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-12-18".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| ABS-11 | With Do Not Allow Request selected, the worker must correct or cancel. With it cleared, the worker gets a warning and the request goes to an approver | Leave of Absence Rules, under Validations: Hard and Soft Errors | Matches |
+| ABS-12 | Additional Criteria must be met on the first day of the requested leave, and the prompt shows only leave types the worker is eligible for | Leave Types with Balance Tracking, on the Details tab, and Leave of Absence Rules | Matches |
+| ABS-13 and PAY-14 | Payroll Effect stops regular payroll processing, except what the run category is configured to keep | Leave Types with Balance Tracking, on the Details tab | Matches |
+| ABS-13 | Absence Accrual Effect works with time off eligibility criteria that exclude accrual during the leave | Leave Types with Balance Tracking, on the Details tab | Matches. The setup wording is clearer |
+| ABS-14 | Intermittent time off is deducted from both balances, and a leave validation can trigger while the time off plan has a balance | Coordinated Leaves and Time Off | Matches. The setup now includes the balance validation the script relies on |
+| TT-12 | Being on leave does not stop worked-time entry by itself, and a Time Tracking validation can be built to stop it | Leave of Absence Rules, in a note on Time Tracking | Matches |
+| BEN-12 | A benefit election change "is prompted through a life event" | Leave Types with Balance Tracking, on the Details tab | Corrected. The manual says the change is made by reporting a life event and updating the elections. It does not describe a prompt or an automatic change |
+
+### Changes made
+
+- **BEN-12:** title, steps and expected result.
+- **ABS-13 and ABS-14:** setup wording.
+
+### Noted for later
+
+- The chapter does not describe returning a worker from leave.
+- Under Payroll Effect, one sentence says that leaving the checkbox clear means the leave "will affect" regular payroll processing. The next sentence says selecting it stops processing. The scripts rely on the second.

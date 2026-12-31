@@ -1,6 +1,6 @@
 # Sources
 
-Every regression script names the chapter it was drafted from. All are chapters of Workday Education course manuals, public on doc.workday.com, read on 30 December 2026. Each page showed "Last Updated: 2026-07-10" where a date was visible. The three Payroll chapters showed "Last Updated: 2026-12-18" when their text was copied for the check on 30 December 2026.
+Every regression script names the chapter it was drafted from. All are chapters of Workday Education course manuals, public on doc.workday.com, read on 30 December 2026. When the scripts were drafted, the reading tool reported "Last Updated: 2026-07-10" on the pages where it saw a date. The text I copied for the check on 30 December 2026 showed different dates: 2026-12-18 on the three Payroll chapters, on Time Off Plans and Components and on Leave of Absence, and 2023-06-23 on Calculations for Time Offs. The [review log](review-log.md) records the date for each chapter checked.
 
 The scripts are written in my own words. Task, report and business process names are Workday's.
 
