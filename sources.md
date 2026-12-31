@@ -1,6 +1,6 @@
 # Sources
 
-Every regression script names the chapter it was drafted from. All are chapters of Workday Education course manuals, public on doc.workday.com, read on 30 December 2026. When the scripts were drafted, the reading tool reported "Last Updated: 2026-07-10" on the pages where it saw a date. The text I copied for the check on 30 December 2026 showed different dates: 2026-12-18 on the three Payroll chapters, on Time Off Plans and Components and on Leave of Absence, and 2023-06-23 on Calculations for Time Offs. The [review log](review-log.md) records the date for each chapter checked.
+Every regression script names the chapter it was drafted from. All are chapters of Workday Education course manuals, public on doc.workday.com, read on 30 December 2026. When the scripts were drafted, the reading tool reported "Last Updated: 2026-07-10" on the pages where it saw a date. The text I copied for the check on 30 December 2026 showed 2026-07-10 on the two Time Tracking chapters and on Open Enrollment, 2026-12-18 on the three Payroll chapters, on Time Off Plans and Components and on Leave of Absence, and 2023-06-23 on Calculations for Time Offs. The [review log](review-log.md) records the date for each chapter checked.
 
 The scripts are written in my own words. Task, report and business process names are Workday's.
 
@@ -23,7 +23,7 @@ The scripts are written in my own words. Task, report and business process names
 
 | Chapter | Used for |
 |---|---|
-| [Payroll Overview](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/payroll-overview.html) | PAY-06, PAY-07 |
+| [Payroll Overview](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/payroll-overview.html) | PAY-06, PAY-07, part of BEN-11 |
 | [Payroll Input](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/payroll-input.html) | PAY-01 to PAY-05, PAY-08, PAY-09 |
 | [Retro and Off Cycle Processing](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/retro-and-off-cycle-processing.html) | PAY-10 to PAY-13, BEN-11 |
 

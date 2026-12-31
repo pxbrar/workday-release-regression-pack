@@ -17,7 +17,7 @@ On 30 December 2026 the AI coding assistant read each chapter again through a pa
 
 That tool summarises a page and can misread it. So the section names tell me where to look, and nothing more. They are not the review. Section names may be sub-headings or tab names, not the chapter's main headings.
 
-Nine scripts came back with a question. They are marked **Look closely**, with what the tool reported. The other 43 came back as found.
+Nine scripts came back with a question, and the other 43 came back as found. All 52 have since been checked against the chapter text itself, and each of the nine is marked **Resolved** with the outcome.
 
 ## Payroll for Administrators
 
@@ -95,13 +95,17 @@ The chapter does not describe returning a worker from leave.
 
 ### [Overview of Time Tracking](https://doc.workday.com/workday-education/en-us/course-manuals/time-tracking-for-administrators/overview-of-time-tracking.html)
 
-- **TT-04:** the statuses run Saved for Later, Submitted, Approved, Paid. A comment is required when sending time back. *Time Blocks, in the status table. Find "Sent Back".*
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#overview-of-time-tracking).
+
+- **TT-04:** the time block statuses include Saved for Later, Submitted, Sent Back, Approved and Paid. The manual says to enter a comment when sending entries back. *Time Blocks, in the status table. Find "Sent Back".*
 - **TT-09:** requested time off gets the default calculation tag. *Time Entry. Find "default calculation tag".*
-  - **Look closely:** the tool found the default calculation tag for a time off request. It did not find a statement that approved time off appears on the time entry calendar, and it read View Details as opening any time block, with no mention of time off blocks.
+  - **Resolved:** the manual says the default calculation tag is applied to time off, and that tagged time offs sum in totals. It does not describe how time off is shown on the calendar, so the script now checks the totals.
 - **TT-10:** approved time is routed to payroll, and a time block shows Paid once it has been paid through Workday Payroll. *Time Entry, then Time Blocks. Find "Paid".*
 - **TT-11:** time is saved in the worker's time zone, even when a manager in another zone enters it. *Time Blocks. Find "time zone".*
 
 ### [Hours Only Setup Components](https://doc.workday.com/workday-education/en-us/course-manuals/time-tracking-for-administrators/hours-only-setup-components.html)
+
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#hours-only-setup-components).
 
 - **TT-01:** only time blocks with calculation tags sum into totals, so a time entry code needs a default calculation tag. *Additional Totals. Find "default calculation tag".*
 - **TT-02:** the example calculation tags regular hours over 40 with a weekly overtime tag. *Calculation Tags. Find "Weekly Overtime".*
@@ -110,21 +114,23 @@ The chapter does not describe returning a worker from leave.
 - **TT-05:** there are reports named Audit - Workers with Multiple Time Entry Templates and Audit - Workers with Multiple Time Period Schedules. *Eligibility for Time Entry Templates, and Eligibility for Period Schedules. Find "Audit -".*
 - **TT-06:** period schedules have lock dates, lock in Pacific Time, and users who are exempt need the Time Tracking: Exempt from Lockout domain. *Open and Closed Dates for Time Entry. Find "Pacific".*
 - **TT-07:** time codes are assigned to groups, not workers. A worker can always use the template's default time entry code. *Worker Eligibility and Time Code Groups, then Time Entry Template. Find "default".*
-  - **Look closely:** the tool read an exception. The default code is offered to workers eligible for the template, but not when project time entry is enabled. The script says the default code is still offered, with no exception.
+  - **Resolved:** the exception is in the manual. The script's setup now rules out project time entry.
 - **TT-08:** Auto-fill from Schedule requires the worker to have a work schedule calendar. *The calendar section of the template. Find "Auto-fill".*
 
 ## Benefits for Administrators
 
 ### [Open Enrollment](https://doc.workday.com/workday-education/en-us/course-manuals/benefits-for-administrators/open-enrollment.html)
 
-- **BEN-01:** the six setup items: an event type per benefit group, a plan year definition that includes all coverage types, enrollment event rules, benefit group membership from eligibility rules, updated plans and rates with dependencies reviewed, and payroll period schedules for the new year. *Setting Up Open Enrollment.*
-  - **Look closely:** on item 1, the tool read that each benefit group can use a different Open Enrollment event type. It did not read that each group needs one.
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#open-enrollment).
+
+- **BEN-01:** the six setup items: an event type for every benefit group being processed, shared or separate, a plan year definition that includes all coverage types, enrollment event rules, benefit group membership from eligibility rules, updated plans and rates with dependencies reviewed, and payroll period schedules for the new year. *Setting Up Open Enrollment.*
+  - **Resolved:** the manual says groups can use different event types or share one. Item 1 now says so.
 - **BEN-02:** Initiate Open Enrollment takes an Open Until date and an Event Date, and plan year definitions populate from the Event Date. There is an Open Enrollment Status Report. *Setting Up Open Enrollment, then Open Enrollment Elections. Find "Open Until".*
 - **BEN-03:** a worker can Save for Later, and after submitting can use Change Open Enrollment until the event closes. *Open Enrollment Elections. Find "Change Open Enrollment".*
-- **BEN-04:** there is a Send Reminder Emails task. *Open Enrollment Process. Find "Send Reminder".*
+- **BEN-04:** there is a Send Reminder Emails task, which sends to the event statuses selected. *Open Enrollment Process. Find "Send Reminder".*
 - **BEN-05:** a worker who becomes eligible after the event has started gets an event automatically when the hire closes. There is a report named Eligible Workers with no Open Enrollment. *Adding and Removing Employees From Open Enrollment.*
 - **BEN-06:** where Terminate Employee is linked to a benefit event, a termination dated before the Open Enrollment event date terminates benefits, and the Open Enrollment event is reprocessed and cancelled. *Adding and Removing Employees From Open Enrollment. Find "Terminate".*
 - **BEN-07:** unsubmitted changes are ignored. Current elections are waived or continued according to the enrollment event rule and default rule. *Closing Open Enrollment.*
-- **BEN-08:** closing is never automatic. After closing, workers cannot change elections but administrators can until finalization. *Closing Open Enrollment.*
+- **BEN-08:** the event does not close by itself on its closing date. It is closed manually or by a schedule. After closing, workers cannot change elections but administrators can until finalization. *Closing Open Enrollment.*
 - **BEN-09:** Finalize Open Enrollment is run manually unless Finalize Events After Closing was selected when scheduling the close. After finalizing, changes need Correct, not Change Elections. *Finalizing Open Enrollment. Find "Finalize Events After Closing".*
 - **BEN-10:** reopening rescinds the earlier event, creates a new one and keeps the worker's earlier elections. *Reopen Open Enrollment.*

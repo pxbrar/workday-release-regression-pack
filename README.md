@@ -2,7 +2,7 @@
 
 What I would run before accepting a Workday release in the modules I look after: a check on whether the web service requests my integrations send have changed, and 52 regression scripts for Absence, Time Tracking, Payroll and Benefits, including Open Enrollment.
 
-Nothing here has been executed in a tenant. The scripts are a plan, drafted from Workday's public administrator manuals. Each one is being checked against the text of its chapter, and the status tables below say exactly how far each part has got.
+Nothing here has been executed in a tenant. The scripts are a plan, drafted from Workday's public administrator manuals. Each one has been checked against the text of its chapter. The status tables below say exactly how far each part has got.
 
 ## What is here
 
@@ -52,16 +52,16 @@ Across the five services, every added element is optional, and four elements wer
 | File | Scripts | Checked against the chapter text | Run in a tenant |
 |---|---|---|---|
 | absence.md | 14 | 14 of 14 | No |
-| time-tracking.md | 12 | 1 of 12 | No |
+| time-tracking.md | 12 | 12 of 12 | No |
 | payroll.md | 14 | 14 of 14 | No |
-| benefits-open-enrollment.md | 12 | 1 of 12 | No |
+| benefits-open-enrollment.md | 12 | 12 of 12 | No |
 
-How the check is done, and what it has changed so far, is in the [review log](review-log.md).
+All nine chapters were checked on 30 December 2026. How the check was done, and every correction it led to, is in the [review log](review-log.md).
 
 ## What is not verified
 
 - **No script has been run.** I do not have a tenant yet. I have requested a development tenant through Workday's Open Access Beta.
-- **22 of the 52 scripts have not been checked against their chapter yet.** Treat each of those expected results as a draft that may misread the manual.
+- **The check against the manuals compared wording, not behaviour.** It confirms each script says what its chapter says. Where a chapter is silent, the script says so and asks for the result to be recorded.
 - **The manuals describe delivered behaviour and one training configuration.** A real tenant's configuration decides the actual expected values.
 - **The release review compares request schemas only.** It does not cover responses, and it does not cover functional changes in a feature release, which are described in Workday's release notes and not in the schema. Within a request it compares element paths, type names and required flags, seven levels deep, and nothing else.
 
@@ -75,4 +75,4 @@ I ran the comparison for the other five services on my own computer, and then `l
 
 The check against the manuals works like this. I copy a chapter's text from doc.workday.com and give it to the assistant. It compares each claim in the checklist with that text, records where the manual states it, and corrects the script where the two differ. The manual's text is not kept in this repository.
 
-Still to do: the other three chapters, a return-from-leave script after that, and running the scripts once I have a tenant. This section and the status tables are updated as each is done.
+Still to do: a return-from-leave script, which needs a public source first, and running the scripts once I have a tenant. This section and the status tables are updated as each is done.

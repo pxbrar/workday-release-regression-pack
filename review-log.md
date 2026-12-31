@@ -20,9 +20,9 @@ The manual's text is not kept in this repository. "Matches" means the manual sta
 | Time Off Plans and Components | ABS-01, ABS-04 to ABS-10 | 30 December 2026 |
 | Calculations for Time Offs | ABS-02, ABS-03 | 30 December 2026 |
 | Leave of Absence | ABS-11 to ABS-14, TT-12, PAY-14, BEN-12 | 30 December 2026 |
-| Overview of Time Tracking | TT-09 to TT-11, and part of TT-04 | Not yet |
-| Hours Only Setup Components | TT-01 to TT-08 | Not yet |
-| Open Enrollment | BEN-01 to BEN-11 | Not yet |
+| Overview of Time Tracking | TT-09 to TT-11, and part of TT-04 | 30 December 2026 |
+| Hours Only Setup Components | TT-01 to TT-08 | 30 December 2026 |
+| Open Enrollment | BEN-01 to BEN-11 | 30 December 2026 |
 
 ## Payroll Input
 
@@ -173,3 +173,74 @@ Checked on 30 December 2026 against the page as it stood that day. It showed "La
 
 - The chapter does not describe returning a worker from leave.
 - Under Payroll Effect, one sentence says that leaving the checkbox clear means the leave "will affect" regular payroll processing. The next sentence says selecting it stops processing. The scripts rely on the second.
+
+## Overview of Time Tracking
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-07-10".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| TT-04 | Time blocks have the statuses Saved for Later, Submitted, Sent Back and Approved | Time Blocks | Matches. The expected result now uses the labels the manual says are displayed: Not Submitted, Submitted, Needs Attention and Approved |
+| TT-04 | A send-back "is refused without a comment" | Time Blocks | Corrected. The manual says to enter a comment when sending entries back. It does not say a send-back without one is refused |
+| TT-09 | Workday applies the configured default calculation tag to time off | Time Entry | Matches |
+| TT-09 | Approved time off "appears on the calendar", and View Details opens the time off block | Time Entry, and Time Blocks | Corrected. The manual does not describe how time off is shown on the time entry calendar. The script now checks the totals, which the Hours Only chapter says include tagged time offs |
+| TT-10 | Submitted and approved time is routed to payroll, and Paid means time paid through Workday Payroll | Time Entry, and Time Blocks | Matches. The manual does not say at which payroll step a block becomes Paid, so the script asks for that to be recorded |
+| TT-11 | Time is saved in the worker's time zone even when a manager in another time zone enters it | Time Blocks | Matches |
+
+### Changes made
+
+- **TT-04:** displayed labels, the approval routing in the setup, and the send-back comment.
+- **TT-09:** rewritten around totals.
+- **TT-10:** setup and expected result.
+
+## Hours Only Setup Components
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-07-10".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| TT-01 | Hours take the time entry code's default calculation tag, and only tagged time sums in totals | Calculation Tags, and Time Entry Template under Additional Totals | Matches. The setup now says the template's totals include the tag |
+| TT-02 | A calculation can tag regular hours over 40 with a Weekly Overtime calculation tag | Calculation Tags | Matches. The manual gives this as an example |
+| TT-03 | With an increment of 0.25, time must be entered in multiples of 0.25 hours | Time Entry Codes, under Increment for Hours Entry | Matches. The expected result now adds what the manual says happens otherwise: an error message, and the time is not saved |
+| TT-04 | The required steps are Enter Time, Submit Time and Approve Time | Enter Time Business Process | Matches. The manual says approval routing is configured, so the setup now says so |
+| TT-05 | The two audit reports exist, and a worker should have one template and one period schedule | Time Entry Template, and Time Period Schedules | Matches |
+| TT-06 | Lock Time Entry stops entry, exempt users need the Time Tracking: Exempt from Lockout domain, and schedules lock in Pacific Time | Time Period Schedules, under Open and Closed Dates for Time Entry | Matches. The setup now places the test between the lock and the unlock or close, because a closed period is closed to everyone |
+| TT-07 | Time codes belong to time code groups, and a worker can still use the template's default time entry code | Eligibility, and Time Entry Codes | Matches |
+| TT-07 | The default code is "still offered", with no exception | Time Entry Template, under Default Time Entry Code | Corrected. The manual says the default code is not available for entry when project time is enabled on the template |
+| TT-08 | Auto-fill from Schedule needs the worker to be assigned to a work schedule calendar | Time Entry Template, under Entry Methods, and Configure Template Entry Options | Matches. The manual does not say what a worker without one sees, so the script asks for that to be recorded |
+
+### Changes made
+
+- **TT-07:** setup and expected result.
+- **TT-01, TT-03, TT-06 and TT-08:** setup or expected result made exact.
+
+## Open Enrollment
+
+Checked on 30 December 2026 against the page as it stood that day. It showed "Last Updated: 2026-07-10".
+
+| Script | Claim | Section that states it | Result |
+|---|---|---|---|
+| BEN-01 | "An event type for each benefit group" | Setting Up Open Enrollment | Corrected. The manual says each group can use a different event type, and that groups with the same event type and dates can be initiated together. Item 1 now says groups can share one |
+| BEN-01 | Items 2 to 6: plan year definition, enrollment event rules, benefit group membership, plans, rates and dependencies, and payroll period schedules | Setting Up Open Enrollment | Matches |
+| BEN-02 | Initiation takes the benefit groups, the event type, an Open Until date and an Event Date, and plan year definitions populate from the Event Date | Setting Up Open Enrollment, under Initiate Open Enrollment | Matches |
+| BEN-03 | A worker can Save for Later, and after submitting can use Change Open Enrollment until the event closes | Open Enrollment Elections | Matches. The setup now says employee entry is configured |
+| BEN-04 | Send Reminder Emails reaches workers who have not submitted | Open Enrollment Elections, under Send Reminder Email | Corrected. The task sends to the event statuses selected. The step now selects the statuses that mean not submitted |
+| BEN-05 | A worker who becomes eligible after the event starts gets an event when the hire closes, and the report Eligible Workers with no Open Enrollment exists | Adding and Removing Employees From Open Enrollment | Matches |
+| BEN-06 | Where Terminate Employee is linked to a benefit event, a termination before the event date terminates benefits, and the Open Enrollment event is reprocessed and cancelled | Adding and Removing Employees From Open Enrollment | Matches |
+| BEN-07 | Unsubmitted changes are ignored, and current elections are waived or continued by the enrollment event rule and default rule | Closing Open Enrollment | Matches |
+| BEN-07 | The event shows "closed with no changes" | Closing Open Enrollment | Corrected. The manual names two closed statuses without saying which applies, so the script asks for it to be recorded |
+| BEN-08 | Closing "never runs automatically" | Closing Open Enrollment | Corrected. The manual says the event does not close by itself on its closing date. It is closed manually or by a schedule |
+| BEN-08 | After closing, workers cannot change elections and administrators can until the event is finalized | Closing Open Enrollment | Matches |
+| BEN-09 | Finalizing is manual unless Finalize Events After Closing was selected, it activates the elections, and later changes use Correct in place of Change Elections | Finalizing Open Enrollment, and Open Enrollment Process | Matches. Step 3 now reads which button is offered |
+| BEN-10 | Reopening rescinds the earlier event and creates a new one that keeps the earlier elections | Reopen Open Enrollment | Matches |
+| BEN-10 | Setup: "a submitted event" | Reopen Open Enrollment | Corrected. The manual says closed or finalized events can be reopened, within the Days in Reopen Period, where the event type has Enable Reopen of Open Enrollment Event selected |
+| BEN-11 | Deductions follow the new elections | Payroll Overview, under Sources of Payroll Data | Matches. The Open Enrollment chapter does not cover payroll, so the source line now names the Payroll Overview chapter, which lists benefit elections as a source of payroll data |
+
+### Changes made
+
+- **BEN-01, BEN-04, BEN-07, BEN-08 and BEN-10:** corrected as above.
+- **BEN-03, BEN-09 and BEN-11:** setup, step or source line made exact.
+
+## Summary
+
+All 52 scripts were checked on 30 December 2026. "Corrected" in the tables above marks a claim the manual does not support as it was written. Every one was fixed in the script the same day.
