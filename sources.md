@@ -1,6 +1,6 @@
 # Sources
 
-Every regression script names the chapter it was drafted from. All are chapters of Workday Education course manuals, public on doc.workday.com, read on 30 December 2026. Each page showed "Last Updated: 2026-07-10" where a date was visible.
+Every regression script names the chapter it was drafted from. All are chapters of Workday Education course manuals, public on doc.workday.com, read on 30 December 2026. Each page showed "Last Updated: 2026-07-10" where a date was visible. The Payroll Input chapter showed "Last Updated: 2026-12-18" when its text was copied for the check on 30 December 2026.
 
 The scripts are written in my own words. Task, report and business process names are Workday's.
 

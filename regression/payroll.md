@@ -8,12 +8,12 @@ Sources are chapters of Workday's Payroll for Administrators course manual, list
 
 ## Payroll input
 
-### PAY-01 A one-time input is processed in the right sub-period
+### PAY-01 A one-time input is processed in the right subperiod
 
 - **Protects:** one-time payroll input, which needs a start date and an end date.
 - **Setup:** a worker in an open period that has not been calculated.
 - **Steps:** 1. Add a one-time input with Add Payroll Input by Worker. 2. Read the worker's calculation status. 3. Run Pay Calculation. 4. Read the pay result.
-- **Expected:** the status is Not Yet Started before calculation. The input is processed in the sub-period that contains its end date.
+- **Expected:** the status is Not Yet Started before calculation. The input is processed in the subperiod that includes its end date.
 - **Source:** Payroll Input.
 
 ### PAY-02 An ongoing input continues, and a mid-period change is prorated
@@ -28,8 +28,8 @@ Sources are chapters of Workday's Payroll for Administrators course manual, list
 
 - **Protects:** the difference between Adjustment and Override.
 - **Setup:** a worker with a pay component that already produces an amount.
-- **Steps:** 1. Add an input as an adjustment and calculate. 2. Remove it, add the same amount as an override and calculate. 3. With an override in place from payroll input, add a second override and calculate.
-- **Expected:** the adjustment adds to or subtracts from the payment and has its own result line. The override overwrites the payment. In step 3, the manual says a further override adds to the amount instead of replacing it, which is the case to watch.
+- **Steps:** 1. Add an input as an adjustment and calculate. 2. Remove it, add the same amount as an override and calculate. 3. With an ongoing or one-time override already in place from payroll input, add a second override for the same pay component and calculate.
+- **Expected:** the adjustment adds to or subtracts from the payment, and each adjustment entry is resolved separately. The override overwrites the payment. In step 3, the manual says the second override adds to the amount instead of replacing it, and that an adjustment is the option to use there. This is the case to watch.
 - **Source:** Payroll Input.
 
 ### PAY-04 A bulk load of payroll input arrives complete

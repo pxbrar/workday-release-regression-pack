@@ -2,7 +2,7 @@
 
 What I would run before accepting a Workday release in the modules I look after: a check on whether the web service requests my integrations send have changed, and 52 regression scripts for Absence, Time Tracking, Payroll and Benefits, including Open Enrollment.
 
-Nothing here has been executed in a tenant. The scripts are a plan, drafted from Workday's public administrator manuals and not yet reviewed line by line. The status tables below say exactly how far each part has got.
+Nothing here has been executed in a tenant. The scripts are a plan, drafted from Workday's public administrator manuals. Each one is being checked against the text of its chapter, and the status tables below say exactly how far each part has got.
 
 ## What is here
 
@@ -14,7 +14,8 @@ Nothing here has been executed in a tenant. The scripts are a plan, drafted from
 | [regression/payroll.md](regression/payroll.md) | 14 scripts: payroll input, calculation, completion, retro, off-cycle |
 | [regression/benefits-open-enrollment.md](regression/benefits-open-enrollment.md) | 12 scripts: a readiness checklist, then one enrollment from initiation to the first payroll |
 | [sources.md](sources.md) | The manual chapter each script was drafted from |
-| [review-checklist.md](review-checklist.md) | The claim each script rests on, grouped by chapter, for reviewing the scripts against the manuals |
+| [review-checklist.md](review-checklist.md) | The claim each script rests on, grouped by chapter, for checking the scripts against the manuals |
+| [review-log.md](review-log.md) | The result of that check for each chapter, and every correction it led to |
 
 ## How the scripts are written
 
@@ -48,17 +49,19 @@ Across the five services, every added element is optional, and four elements wer
 
 ### Regression scripts
 
-| File | Scripts | Reviewed by me against the manual | Run in a tenant |
+| File | Scripts | Checked against the chapter text | Run in a tenant |
 |---|---|---|---|
-| absence.md | 14 | No | No |
-| time-tracking.md | 12 | No | No |
-| payroll.md | 14 | No | No |
-| benefits-open-enrollment.md | 12 | No | No |
+| absence.md | 14 | None yet | No |
+| time-tracking.md | 12 | None yet | No |
+| payroll.md | 14 | 7 of 14 | No |
+| benefits-open-enrollment.md | 12 | None yet | No |
+
+How the check is done, and what it has changed so far, is in the [review log](review-log.md).
 
 ## What is not verified
 
 - **No script has been run.** I do not have a tenant yet. I have requested a development tenant through Workday's Open Access Beta.
-- **No script has been reviewed against its manual chapter yet.** Until the table above says otherwise, treat each expected result as a draft that may misread the manual.
+- **45 of the 52 scripts have not been checked against their chapter yet.** Treat each of those expected results as a draft that may misread the manual.
 - **The manuals describe delivered behaviour and one training configuration.** A real tenant's configuration decides the actual expected values.
 - **The release review compares request schemas only.** It does not cover responses, and it does not cover functional changes in a feature release, which are described in Workday's release notes and not in the schema. Within a request it compares element paths, type names and required flags, seven levels deep, and nothing else.
 
@@ -70,4 +73,6 @@ I reviewed the Payroll impact assessment and made the four decisions in its deci
 
 I ran the comparison for the other five services on my own computer, and then `list_changes.py`, which the assistant wrote to list every changed branch. The assistant read both outputs, checked them against each other and against the sample report Workday publishes with the tool, and wrote the second impact assessment with its recommendations. I accepted the six recommendations.
 
-Still mine to do: review every script against its chapter and correct it, add a return-from-leave script after that, and run the scripts once I have a tenant. This section and the status tables are updated as each is done.
+The check against the manuals works like this. I copy a chapter's text from doc.workday.com and give it to the assistant. It compares each claim in the checklist with that text, records where the manual states it, and corrects the script where the two differ. The manual's text is not kept in this repository.
+
+Still to do: the other eight chapters, a return-from-leave script after that, and running the scripts once I have a tenant. This section and the status tables are updated as each is done.

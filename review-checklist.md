@@ -7,7 +7,7 @@ For reviewing the 52 regression scripts against the manual chapters they were dr
 1. Open the chapter.
 2. For each line below, go to the section named in italics, or use find-in-page on the term given.
 3. Read the passage and mark the line: **OK** if the manual says this, **Wrong** with what the manual says instead, or **Not found**.
-4. Fix the script, or note the script ID and the correction, then update the review table in the [README](README.md).
+4. Fix the script, or note the script ID and the correction, then update the [review log](review-log.md) and the table in the [README](README.md).
 
 Each line is the claim a script's expected result rests on, not the whole script.
 
@@ -23,10 +23,12 @@ Nine scripts came back with a question. They are marked **Look closely**, with w
 
 ### [Payroll Input](https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/payroll-input.html)
 
-- **PAY-01:** a one-time input needs a start date and an end date, and is processed in the sub-period that contains its end date. A worker in a period not yet calculated shows Not Yet Started. *Payroll Input Tasks, then Payroll Input and Calculation Statuses. Find "Not Yet Started".*
+Checked against the chapter text on 30 December 2026. The result is in the [review log](review-log.md#payroll-input).
+
+- **PAY-01:** a one-time input needs a start date and an end date, and is processed in the subperiod that includes its end date. A worker in a period not yet calculated shows Not Yet Started. *Payroll Input Tasks, then Payroll Input and Calculation Statuses. Find "Not Yet Started".*
 - **PAY-02:** an ongoing input needs only a start date. A mid-period change is prorated. *Payroll Input Tasks. Find "prorate".*
-- **PAY-03:** an adjustment adds to or subtracts from a payment and gets its own result. An override overwrites the payment. An override on a component already overridden through payroll input adds to the amount instead. *Payroll Input Tasks. Find "override".*
-  - **Look closely:** the tool read the manual as saying each adjustment is resolved separately, where the script says it "has its own result line". It read the override case as applying when the component was first set up through payroll input as an ongoing or one-time override. Check both wordings.
+- **PAY-03:** an adjustment adds to or subtracts from a payment, and each adjustment entry is resolved separately. An override overwrites the payment. An override on a component already overridden through payroll input adds to the amount instead. *Payroll Input Tasks. Find "override".*
+  - **Resolved:** the tool had raised a question on both wordings. The script now follows the manual on each.
 - **PAY-04:** the EIB upload uses the Import Payroll Input web service and is uploaded with Launch / Schedule Integration. There is a report named Payroll Input Not Processed. *Payroll Input Methods, High-Volume Input Using Enterprise Interface Builder (EIB), and Payroll Reports. Find "Import Payroll Input".*
 - **PAY-05:** input added after a period has been calculated puts the worker in Requires ReCalculation. *Payroll Input and Calculation Statuses. Find "Requires ReCalculation".*
 - **PAY-08:** there is a Run Payroll Audit task and a Payroll Audit Exceptions report. *Payroll Audits.*
